@@ -8,6 +8,8 @@ The firmware runs a PI loop on the MCU. A host can steer it either from a
 small web app over SWD (working today) or from the Nextion panel
 (in progress).
 
+I built it after college, while job hunting, to get more hands-on PCBA design and manufacturing experience. Having a reflow oven was also a good excuse to keep making more PCBs.
+
 ---
 
 ## System
