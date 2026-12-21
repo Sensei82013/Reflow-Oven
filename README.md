@@ -132,6 +132,22 @@ end to end. Note the trend waveform's `add` command takes a single byte, so
 the trace clips above about 91 °C - fine for bench work, not for a reflow
 profile.
 
+**Validated on the bench (2026-09-30):** a 31-minute standalone 90 °C hold
+on the panel controller (`MODE=nextion`, setpoint ramp 0.2 °C/s) with
+**Kp 1.000, Ki 0.010** and a 12 % duty ceiling: 2.7 °C overshoot, mean
+89.93 °C, standard deviation 0.94 °C, no over-temperature trips. Build line:
+
+```bash
+make MODE=nextion NX_MAX_DUTY=12 NX_SP=900 NX_KP=1000 NX_KI=10 NX_QUIET=1
+```
+
+**Open decisions:** the source defaults for `MODE=nextion` are still Kp 0.2,
+Ki 0.002, 30.0 °C and a 30 % ceiling, so a plain `make MODE=nextion` does not
+reproduce that run. Making the tuned values the defaults (and flashing them)
+is pending. A median-of-3 filter on the MAX6675 read is recommended before
+reflow temperatures, because occasional spurious samples are now the largest
+error term. Details in `skill.md`.
+
 **Not started:** reflow profiles proper (soak / ramp / peak / cool),
 enclosure, mains-side safety.
 

@@ -160,8 +160,11 @@ you cut:
 
 So textbook gains are actively dangerous here. Kp = 12 %/°C commands full
 power at 8 °C of error on a plant that needs a third of one percent; a run to
-a 41 °C setpoint peaked at **151 °C**. Start around **Kp 0.2, Ki 0.002,
-`-MaxDuty 1.5`** and raise the ceiling only as the setpoint rises.
+a 41 °C setpoint peaked at **151 °C**. For the web app (`MODE=server`, which
+steps the setpoint with no ramp) start around **Kp 0.2, Ki 0.002,
+`-MaxDuty 1.5`** and raise the ceiling only as the setpoint rises. The panel
+controller ramps its setpoint and holds 90 °C well on Kp 1.0, Ki 0.01 - see
+below.
 
 Gains are carried as micro-units (x1e6) rather than milli, because Ki of 0.002
 is only two counts at a thousandth - not enough resolution to tune with.
@@ -169,6 +172,49 @@ is only two counts at a thousandth - not enough resolution to tune with.
 **This is dead-time dominated.** No gain value fixes that; the duty ceiling
 does the real work. Note also that the element position and insulation are
 expected to change, so do not over-tune the current rig.
+
+### Validated: 90 °C hold on the panel controller (2026-09-30)
+
+The setpoint ramp (`NX_RAMP`, 0.2 °C/s by default in `MODE=nextion`) is what
+made larger gains safe: the loop chases a setpoint that starts at the measured
+temperature and climbs slowly, so the error never gets big. With the ramp on,
+a 31-minute standalone hold test (no debugger attached, read back from
+`g_trace`) ran on:
+
+```bash
+make MODE=nextion NX_MAX_DUTY=12 NX_SP=900 NX_KP=1000 NX_KI=10 NX_QUIET=1
+```
+
+i.e. **Kp 1.000, Ki 0.010** (confirmed in the arming log), setpoint 90.0 °C,
+12 % ceiling.
+
+| | |
+|---|---|
+| Reached 89 °C | 4.4 min |
+| Peak | 92.7 °C (2.7 °C overshoot) |
+| Hold window | 23.6 min |
+| Mean / std dev | 89.93 °C / 0.94 °C |
+| Mean duty | 2.77 % (0.11-5.99 %) |
+| Over-temperature trips | none |
+
+Why these values: with the ramp the tracking lag settles at 1-2 °C, so Kp 1.0
+contributes 1-2 % and the integral carries the rest. Kp/Ki = 100 s of integral
+time, about 3.7x the ~27 s dead time, the conservative end of the usual 2-4x
+rule. In steady state almost all the duty came from the I term.
+
+**The source defaults are still the old gentle values.** A plain
+`make MODE=nextion` builds Kp 0.2, Ki 0.002, setpoint 30.0 °C and a 30 %
+ceiling (`NX_KP`, `NX_KI`, `NX_SP`, `NX_MAX_DUTY` in `control.c`), so the
+board as last flashed does *not* reproduce this test. Making 1.0 / 0.01 / 90 °C
+the defaults was proposed but not done: the ST-Link had dropped off USB. Until
+then, pass them on the `make` line; reaching Kp 1.0 from the panel's steppers
+is about a hundred presses.
+
+The residual +/-2.8 °C band is mostly MAX6675 quantisation and occasional
+spurious samples, plus 1 Hz time-proportioning ripple, not loop instability.
+One bad sample briefly commanded the ceiling during the validation run, so a
+median-of-3 filter on the thermocouple read is the next fix before going to
+reflow temperatures.
 
 ### Nextion panel
 
@@ -312,4 +358,7 @@ the far end is a 160 W heater on mains-derived power.
 2. Fix the trend waveform's 91 °C ceiling - see the `add` note above.
 3. Re-characterise the plant once the element position and insulation are
    final, then set gains and the duty ceiling from that.
+4. Decide whether Kp 1.0, Ki 0.01, 90 °C become the `MODE=nextion` source
+   defaults (they are only on the build line today), and add a median-of-3
+   filter on the MAX6675 read - see the 90 °C hold section above.
 5. Implement proper reflow profiles on top of the working setpoint loop.
