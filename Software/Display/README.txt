@@ -5,11 +5,15 @@ Files
   NX8048P070_011.tft            compiled firmware (Nextion Editor 1.68.1, 0 errors / 0 warnings), upload via SD card or USB-TTL
   NX8048P070_011_project.zip    NX8048P070_011.HMI + Arial24.zi / Arial40.zi / Arial96.zi (font IDs 0/1/2)
   sim_monitor.png               debug-simulator screenshot, monitor page populated by MCU commands
+  In this repo: the .tft is committed as "NX8048P070_011 (2).tft", and the .HMI and the three .zi fonts
+  sit loose in this folder instead of in the project zip. sim_monitor.png is not in the repo.
 
 UART
   9600 baud, 8N1. Every MCU -> panel instruction ends with 0xFF 0xFF 0xFF.
   Panel -> MCU messages are ASCII lines ending with CR LF (0x0D 0x0A). "Send Component ID" is OFF everywhere.
-  bkcmd is left at the editor default; the firmware sends bkcmd=1 itself.
+  bkcmd is left at the editor default; the firmware sends bkcmd=0 itself at start-up (MODE=nextion).
+  (This line used to say bkcmd=1. Never leave bkcmd=1 on: its bare 0x01 acks jam the touch-code
+  parser - see skill.md, "Never leave bkcmd=1 on". The hmi probe mode uses bkcmd=3 for diagnostics.)
 
 Pages
   0 monitor   (boot page)   1 setup   2 trend   3 keybdB (auto-generated numeric keyboard)
