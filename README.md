@@ -156,4 +156,4 @@ time to discover.
 
 ## Tips welcome
 
-This oven is the tool that solders my other boards. If you've tuned a toaster-oven reflow controller or wrestled a Nextion panel into shape, I'd be glad to hear what worked for you. Drop it in [Issues](https://github.com/Sensei82013/Reflow-Oven/issues) or reach me on [LinkedIn](https://www.linkedin.com/in/tobi-spitz-58b64a1b7/).
+I turned a toaster oven into this reflow oven. If you've tuned a toaster-oven reflow controller or wrestled a Nextion panel into shape, I'd be glad to hear what worked for you. Drop it in [Issues](https://github.com/Sensei82013/Reflow-Oven/issues) or reach me on [LinkedIn](https://www.linkedin.com/in/tobi-spitz-58b64a1b7/).
