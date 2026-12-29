@@ -33,7 +33,7 @@ I then used the same thermocouple, solid state relay, heating element, PCB and t
 
 ## The board
 
-Rendered from `Hardware/KiCad` with KiCad 9. Black mask and gold to match the boards I had made. Parts whose 3D models only lived on my PC (the terminal blocks, slide switch, crystal and USB connector) are shown with the closest KiCad library models. The 8 MHz crystal Y1 is drawn because it is in the design, but it is not fitted on the built board (see below).
+Rendered from `Hardware/KiCad` with KiCad 9. Black mask and gold to match the boards I had made. Parts whose 3D models only lived on my PC (the terminal blocks, slide switch, crystal and USB connector) are shown with the closest KiCad library models, with the terminal blocks in black and turned to face the board edge, as fitted. The 8 MHz crystal Y1 is drawn because it is in the design, but it is not fitted on the built board (see below).
 
 | ![Top of the board](docs/images/render-top.png) | ![Bottom of the board](docs/images/render-bottom.png) |
 |---|---|
