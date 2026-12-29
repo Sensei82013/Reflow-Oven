@@ -10,6 +10,37 @@ small web app over SWD (working today) or from the Nextion panel
 
 I built it after college, while job hunting, to get more hands-on PCBA design and manufacturing experience. Having a reflow oven was also a good excuse to keep making more PCBs.
 
+It started from the Autodesk Instructables [DIY Reflow Oven](https://www.instructables.com/DIY-REFLOW-OVEN/). My spin is the custom PCB and a scrappy 3D-printed fixture that holds it on the oven.
+
+![The controller board, rendered from the KiCad files](docs/images/render-iso.png)
+
+---
+
+## The oven
+
+A $6 toaster oven from Goodwill, the custom PCB, a thermocouple and a solid state relay, HVAC aluminium tape and some thermal insulation.
+
+| ![The toaster oven with the Nextion panel beside it](docs/images/oven.webp) | ![The controller board wired to an ST-Link V2](docs/images/board-on-st-link.webp) |
+|---|---|
+| The oven with the touch panel | The board on the ST-Link V2 (J2, SWD) |
+| ![An IC with a lot of solder paste](docs/images/solder-paste-ic.webp) | ![IC solder joints after running the oven's solder paste profile](docs/images/solder-after-reflow.webp) |
+| IC with solder paste (I went way overkill) | After running the solder paste profile in the oven |
+
+I then used the same thermocouple, solid state relay, heating element, PCB and touchscreen idea for a thermal chamber, to test other PCBs.
+
+| ![The wooden thermal chamber with its touch panel](docs/images/thermal-chamber.webp) | ![The thermal chamber's touch panel and wiring](docs/images/thermal-chamber-panel.webp) |
+|---|---|
+
+## The board
+
+Rendered from `Hardware/KiCad` with KiCad 9. Black mask and gold to match the boards I had made. Parts whose 3D models only lived on my PC (the terminal blocks, slide switch, crystal and USB connector) are shown with the closest KiCad library models. The 8 MHz crystal Y1 is drawn because it is in the design, but it is not fitted on the built board (see below).
+
+| ![Top of the board](docs/images/render-top.png) | ![Bottom of the board](docs/images/render-bottom.png) |
+|---|---|
+| Top | Bottom |
+| ![Schematic in KiCad](docs/images/schematic-screenshot.webp) | ![PCB layout in KiCad](docs/images/pcb-layout.webp) |
+| Schematic ([PDF](docs/schematic.pdf)) | Layout |
+
 ---
 
 ## System
@@ -78,6 +109,7 @@ Software/
     Thermo_Monitor/ the live firmware (all current work)
     Reflow_Oven_STM32_SOURCE_V1_1/  original 2021 firmware, Nextion HMI
     Reflow_Oven_STM32_Source/       earlier revision
+docs/               photos, board renders and the schematic PDF
 skill.md            project goal, architecture and the pitfalls found so far
 ```
 
